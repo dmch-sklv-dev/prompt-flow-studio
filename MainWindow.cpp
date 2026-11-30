@@ -295,7 +295,8 @@ void MainWindow::updateSelectedStepDetails() {
                     .arg(prompt->getModelName())
                     .arg(prompt->getTemperature())
                     .arg(prompt->getMaxTokens());
-        html += QString("<h4>Prompt Template:</h4><pre style='background:#f4f4f4; padding:8px; border-radius:4px;'>%1</pre>")
+        // Use dark code block styling so text remains readable on dark themes
+        html += QString("<h4>Prompt Template:</h4><pre style='background:#1e222a; color:#e6edf3; padding:8px; border-radius:4px;'>%1</pre>")
                     .arg(prompt->getPromptTemplate().toHtmlEscaped());
     } else if (auto val = std::dynamic_pointer_cast<ValidatorStep>(step)) {
         html += QString("<p><b>Rule:</b> %1 | <b>Parameter:</b> %2 | <b>Source Step:</b> %3</p>")
@@ -310,7 +311,7 @@ void MainWindow::updateSelectedStepDetails() {
     }
 
     if (!step->getLastOutput().isEmpty()) {
-        html += QString("<h4>Last Generated Output:</h4><pre style='background:#eef6ff; padding:8px; border-radius:4px;'>%1</pre>")
+        html += QString("<h4>Last Generated Output:</h4><pre style='background:#1e222a; color:#e6edf3; padding:8px; border-radius:4px;'>%1</pre>")
                     .arg(step->getLastOutput().toHtmlEscaped());
     }
 

@@ -11,6 +11,7 @@ PipelineManager::PipelineManager(QObject *parent)
 {
 }
 
+// Append a new step to the pipeline and notify UI observers
 void PipelineManager::addStep(std::shared_ptr<PipelineStep> step) {
     if (step) {
         m_steps.append(step);
@@ -32,6 +33,7 @@ void PipelineManager::removeStep(int index) {
     }
 }
 
+// Reorder a step within the execution sequence
 void PipelineManager::moveStep(int fromIndex, int toIndex) {
     if (fromIndex >= 0 && fromIndex < m_steps.size() &&
         toIndex >= 0 && toIndex < m_steps.size() &&

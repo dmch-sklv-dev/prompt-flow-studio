@@ -9,6 +9,7 @@ ExecutionContext::ExecutionContext()
 {
 }
 
+// Store or update a named context variable (trimmed key)
 void ExecutionContext::setVariable(const QString &key, const QString &value) {
     m_variables[key.trimmed()] = value;
 }
@@ -33,6 +34,7 @@ QMap<QString, QString> ExecutionContext::getAllVariables() const {
     return m_variables;
 }
 
+// Save output of a specific step and update the latest pipeline output
 void ExecutionContext::setStepOutput(const QString &stepId, const QString &output) {
     m_stepOutputs[stepId] = output;
     m_lastOutput = output;
